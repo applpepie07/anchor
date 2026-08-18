@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#15251d">
+
+    <title>ANCHOR — Student Wellbeing</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet"
+    >
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        <span>⚓</span> ANCHOR
+    </div>
+
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#checkin">Check-in</a>
+        <a href="#habits">Habits</a>
+        <a href="#body">Body</a>
+        <a href="#week">My Week</a>
+    </div>
+
+    <button class="help-btn" onclick="openSupport()">
+        🫂 Get support
+    </button>
+
+</nav>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero" id="home">
+
+    <div class="hero-text">
+
+        <div class="eyebrow">
+            STUDENT WELLBEING • MADE WITH EMPATHY
+        </div>
+
+        <h1>
+            You don't have to
+            have everything
+            <em>figured out.</em>
+        </h1>
+
+        <p>
+            ANCHOR helps you understand how you're
+            doing, build supportive habits, practise
+            body neutrality and find your next small step.
+        </p>
+
+        <button
+            class="primary-btn"
+            onclick="goToCheckin()"
+        >
+            Check in with me →
+        </button>
+
+    </div>
+
+
+    <div class="hero-visual">
+
+        <div class="circle circle1"></div>
+        <div class="circle circle2"></div>
+
+        <div class="anchor-card">
+
+            <div class="anchor-icon">
+                ⚓
+            </div>
+
+            <div class="today">
+                TODAY
+            </div>
+
+            <h3>
+                One small<br>
+                step counts.
+            </h3>
+
+            <div class="wave"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= QUICK STATS ================= -->
+
+<section class="quick-stats">
+
+    <div>
+        <strong id="streakNumber">0</strong>
+        <span>day check-in streak</span>
+    </div>
+
+    <div>
+        <strong id="habitNumber">0</strong>
+        <span>habits completed today</span>
+    </div>
+
+    <div>
+        <strong id="checkinNumber">0</strong>
+        <span>check-ins completed</span>
+    </div>
+
+</section>
+
+
+<!-- ================= CHECK IN ================= -->
+
+<section class="section" id="checkin">
+
+    <div class="section-label">
+        01 • DAILY CHECK-IN
+    </div>
+
+    <h2>
+        How are you feeling<br>
+        today?
+    </h2>
+
+    <p class="section-description">
+        There is no right answer. Choose whatever
+        feels closest.
+    </p>
+
+
+    <div class="mood-grid">
+
+        <button class="mood" onclick="selectMood('Great', this)">
+            <span>😊</span>
+            <strong>Great</strong>
+        </button>
+
+        <button class="mood" onclick="selectMood('Okay', this)">
+            <span>🙂</span>
+            <strong>Okay</strong>
+        </button>
+
+        <button class="mood" onclick="selectMood('Meh', this)">
+            <span>😐</span>
+            <strong>Meh</strong>
+        </button>
+
+        <button class="mood" onclick="selectMood('Struggling', this)">
+            <span>😟</span>
+            <strong>Struggling</strong>
+        </button>
+
+        <button class="mood" onclick="selectMood('Need support', this)">
+            <span>🫂</span>
+            <strong>Need support</strong>
+        </button>
+
+    </div>
+
+
+    <div class="checkin-part" id="problemPart">
+
+        <h3>
+            What's affecting you?
+        </h3>
+
+        <p>
+            Pick anything that's taking up space
+            in your mind.
+        </p>
+
+
+        <div class="tag-grid">
+
+            <button onclick="toggleProblem(this, 'Studies')">
+                📚 Studies
+            </button>
+
+            <button onclick="toggleProblem(this, 'Family')">
+                🏠 Family
+            </button>
+
+            <button onclick="toggleProblem(this, 'Friends')">
+                🫂 Friends
+            </button>
+
+            <button onclick="toggleProblem(this, 'Health')">
+                🩺 Health
+            </button>
+
+            <button onclick="toggleProblem(this, 'Relationships')">
+                💬 Relationships
+            </button>
+
+            <button onclick="toggleProblem(this, 'Overwhelmed')">
+                🌧️ Overwhelmed
+            </button>
+
+        </div>
+
+
+        <button
+            class="dark-btn"
+            onclick="finishCheckin()"
+        >
+            Save my check-in →
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SUPPORT PLAN ================= -->
+
+<section class="support-plan" id="plan">
+
+    <div class="section-label">
+        YOUR NEXT STEP
+    </div>
+
+    <h2 id="planTitle">
+        Your plan will appear here.
+    </h2>
+
+    <div id="planContent" class="plan-content">
+
+        <div class="empty-state">
+            <span>🌱</span>
+
+            <h3>
+                Start with a check-in.
+            </h3>
+
+            <p>
+                ANCHOR will help you turn it into
+                one manageable next step.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= HABITS ================= -->
+
+<section class="section habits-section" id="habits">
+
+    <div class="section-label">
+        02 • SUPPORTIVE HABITS
+    </div>
+
+    <h2>
+        Take care of<br>
+        yourself.
+    </h2>
+
+    <p class="section-description">
+        These aren't rules to be perfect at.
+        They're small things that can support you.
+    </p>
+
+
+    <div class="habit-grid">
+
+        <button class="habit" onclick="toggleHabit(this, 'Water')">
+            <span>💧</span>
+            <strong>Drink water</strong>
+            <small>Give your body some hydration.</small>
+        </button>
+
+        <button class="habit" onclick="toggleHabit(this, 'Meal')">
+            <span>🍎</span>
+            <strong>Have a meal</strong>
+            <small>Give yourself regular nourishment.</small>
+        </button>
+
+        <button class="habit" onclick="toggleHabit(this, 'Rest')">
+            <span>😴</span>
+            <strong>Rest</strong>
+            <small>Give yourself time to recharge.</small>
+        </button>
+
+        <button class="habit" onclick="toggleHabit(this, 'Movement')">
+            <span>🚶</span>
+            <strong>Move gently</strong>
+            <small>Stretch, walk or move if it feels good.</small>
+        </button>
+
+        <button class="habit" onclick="toggleHabit(this, 'Break')">
+            <span>📖</span>
+            <strong>Take a study break</strong>
+            <small>Step away from work for a moment.</small>
+        </button>
+
+        <button class="habit" onclick="toggleHabit(this, 'Outside')">
+            <span>🌤️</span>
+            <strong>Get some air</strong>
+            <small>Step outside or sit somewhere peaceful.</small>
+        </button>
+
+        <button class="habit" onclick="toggleHabit(this, 'Connection')">
+            <span>🫂</span>
+            <strong>Connect</strong>
+            <small>Talk to someone you trust.</small>
+        </button>
+
+        <button class="habit" onclick="toggleHabit(this, 'Quiet')">
+            <span>🌿</span>
+            <strong>Quiet moment</strong>
+            <small>Give your mind a few peaceful minutes.</small>
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ================= BODY NEUTRALITY ================= -->
+
+<section class="body-section" id="body">
+
+    <div class="body-card">
+
+        <div class="body-left">
+
+            <div class="section-label">
+                03 • BODY NEUTRALITY
+            </div>
+
+            <h2>
+                Your body is not<br>
+                a score.
+            </h2>
+
+            <p>
+                You don't have to love every part of
+                your appearance. You deserve respect
+                and care regardless of how you look.
+            </p>
+
+            <button
+                class="light-btn"
+                onclick="newBodyPrompt()"
+            >
+                Give me a prompt →
+            </button>
+
+        </div>
+
+
+        <div class="body-prompt">
+
+            <span>💭</span>
+
+            <p id="bodyPrompt">
+                What did your body help you do today?
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= STRUGGLING ================= -->
+
+<section class="struggling-section">
+
+    <div class="struggling-card">
+
+        <div>
+
+            <div class="section-label">
+                04 • WHEN THINGS FEEL HARD
+            </div>
+
+            <h2>
+                You don't have<br>
+                to handle it alone.
+            </h2>
+
+            <p>
+                If you're having a difficult time,
+                ANCHOR can help you think about
+                reaching out to someone you trust.
+            </p>
+
+        </div>
+
+
+        <button
+            class="support-large-btn"
+            onclick="openSupport()"
+        >
+            I need support →
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ================= WEEK ================= -->
+
+<section class="section week-section" id="week">
+
+    <div class="section-label">
+        05 • MY WEEK
+    </div>
+
+    <h2>
+        Notice your progress,<br>
+        not your perfection.
+    </h2>
+
+
+    <div class="week-grid">
+
+        <div class="week-card">
+
+            <span>😊</span>
+
+            <strong id="weeklyMood">
+                —
+            </strong>
+
+            <small>
+                latest check-in
+            </small>
+
+        </div>
+
+
+        <div class="week-card">
+
+            <span>🌱</span>
+
+            <strong id="weeklyHabits">
+                0
+            </strong>
+
+            <small>
+                habits today
+            </small>
+
+        </div>
+
+
+        <div class="week-card">
+
+            <span>🫂</span>
+
+            <strong>
+                Support
+            </strong>
+
+            <small>
+                is always an option
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <div class="reflection">
+
+        <h3>
+            A little reflection
+        </h3>
+
+        <p>
+            What helped you feel a little better
+            this week?
+        </p>
+
+        <textarea
+            id="reflectionText"
+            placeholder="Write anything you want..."
+        ></textarea>
+
+        <button
+            class="dark-btn"
+            onclick="saveReflection()"
+        >
+            Save reflection
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="footer-logo">
+        ⚓ ANCHOR
+    </div>
+
+    <p>
+        Pause. Understand. Move forward.
+    </p>
+
+    <small>
+        ANCHOR is a wellbeing support tool,
+        not a replacement for professional care.
+    </small>
+
+</footer>
+
+
+<!-- ================= SUPPORT MODAL ================= -->
+
+<div class="modal" id="supportModal">
+
+    <div class="modal-card">
+
+        <button
+            class="close"
+            onclick="closeSupport()"
+        >
+            ×
+        </button>
+
+
+        <div class="modal-icon">
+            🫂
+        </div>
+
+        <h2>
+            You deserve support.
+        </h2>
+
+        <p>
+            If you're struggling, you don't have
+            to figure everything out by yourself.
+        </p>
+
+
+        <div class="support-options">
+
+            <button onclick="trustedPerson()">
+                🫂 Talk to someone I trust
+            </button>
+
+            <button onclick="professionalHelp()">
+                🧑‍⚕️ Find professional support
+            </button>
+
+            <button onclick="safetyCheck()">
+                🆘 I'm not feeling safe
+            </button>
+
+        </div>
+
+
+        <p class="small-note">
+            ANCHOR doesn't diagnose or replace
+            professional support.
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- ================= MESSAGE MODAL ================= -->
+
+<div class="modal" id="messageModal">
+
+    <div class="modal-card">
+
+        <button
+            class="close"
+            onclick="closeMessage()"
+        >
+            ×
+        </button>
+
+        <div id="messageContent"></div>
+
+    </div>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
